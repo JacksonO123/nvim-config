@@ -16,6 +16,7 @@ for i = 1, #colorschemes do
 
     res[i] = {
         item[1],
+        branch = item.branch,
         lazy = item.name ~= active,
         priority = priority,
         enabled = item.name == active,

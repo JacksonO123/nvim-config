@@ -6,6 +6,7 @@ M.colorschemes = {
     {
         "thesimonho/kanagawa-paper",
         name = "kanagawa-paper",
+        branch = "neovim",
         config = function()
             require("kanagawa-paper").setup({
                 transparent = settings.transparent,
