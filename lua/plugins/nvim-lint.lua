@@ -13,21 +13,28 @@ local function lint_buffer(bufnr)
         return
     end
 
-    local eslint
-    if linters[1] == "eslint" then
-        eslint = cwd and utils.find_node_bin(cwd, "eslint")
-        if not eslint or vim.fn.executable(eslint) == 0 then
-            eslint = vim.fn.exepath("eslint")
+    local commands = {}
+    linters = vim.tbl_filter(function(name)
+        if name ~= "eslint" and name ~= "oxlint" then
+            return true
         end
-        if eslint == "" then
-            return
+
+        local bin = cwd and utils.find_node_bin(cwd, name)
+        if not bin or vim.fn.executable(bin) == 0 then
+            bin = vim.fn.exepath(name)
         end
+        commands[name] = bin
+        return bin ~= ""
+    end, linters)
+
+    if #linters == 0 then
+        return
     end
 
     lint.try_lint(linters, {
         cwd = cwd,
         wrap_linter = function(linter)
-            local bin = linter.name == "eslint" and eslint or (cwd and utils.find_node_bin(cwd, linter.name))
+            local bin = commands[linter.name]
             if bin then
                 linter.cmd = bin
             end

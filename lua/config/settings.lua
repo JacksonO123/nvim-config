@@ -31,7 +31,7 @@ M.formatter_ft = {
     python = { "isort", "black" },
     bash = { "beautysh" },
     rust = { "rustfmt" },
-    yaml = { "yamlfix" },
+    yaml = utils.get_js_formatter,
     toml = { "taplo" },
 }
 
