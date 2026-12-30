@@ -10,8 +10,11 @@ M.format_on_save = true
 -- M.format_on_save = false
 
 M.tab_width = 4
+M.tab_widths = {
+    -- [2] = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
+}
 
-M.transparent = true
+M.transparent = false
 M.transparentLuaLine = false
 M.colorscheme = "kanagawa-paper"
 

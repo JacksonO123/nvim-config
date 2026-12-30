@@ -6,12 +6,20 @@ opt.tabstop = settings.tab_width
 opt.expandtab = true
 opt.softtabstop = settings.tab_width
 
+local width_by_ft = {}
+for width, filetypes in pairs(settings.tab_widths) do
+    for _, ft in ipairs(filetypes) do
+        width_by_ft[ft] = width
+    end
+end
+
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
-    callback = function()
-        vim.bo.shiftwidth = 2
-        vim.bo.tabstop = 2
-        vim.bo.softtabstop = 2
+    callback = function(args)
+        local width = width_by_ft[args.match] or settings.tab_width
+        local buf = vim.bo[args.buf]
+        buf.shiftwidth = width
+        buf.tabstop = width
+        buf.softtabstop = width
     end,
 })
 
